@@ -1,5 +1,6 @@
 (function () {
-  const { renderQuestion } = window.AskTheRoom;
+  const { renderQuestion, getVoterId } = window.AskTheRoom;
+  const voterId = getVoterId(window.localStorage);
   const form = document.getElementById('ask-form');
   const questionInput = document.getElementById('question');
   const authorInput = document.getElementById('author');
@@ -9,7 +10,7 @@
 
   async function refresh() {
     try {
-      const response = await fetch('/api/questions');
+      const response = await fetch('/api/questions', { headers: { 'x-voter-id': voterId } });
       const questions = await response.json();
       // Only touch the page when something changed, so screen readers are not re-announcing the list.
       const html = questions.length
@@ -40,6 +41,17 @@
     }
     questionInput.value = '';
     questionInput.focus();
+    refresh();
+  });
+
+  list.addEventListener('click', async (event) => {
+    const button = event.target.closest('button.vote');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    button.setAttribute('aria-disabled', 'true');
+    await fetch('/api/questions/' + button.dataset.id + '/votes', {
+      method: 'POST',
+      headers: { 'x-voter-id': voterId },
+    });
     refresh();
   });
 

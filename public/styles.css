@@ -15,3 +15,21 @@ ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .question-text { margin: 0 0 .25rem; overflow-wrap: anywhere; }
 .question-meta { margin: 0; color: var(--muted); font-size: .9rem; }
 .empty { color: var(--muted); }
+
+/* Voting and answered state */
+.question { display: flex; gap: 0.75rem; align-items: flex-start; }
+.question-body { flex: 1; min-width: 0; }
+.vote {
+  flex: none; min-width: 5rem; min-height: 2.75rem; padding: 0.4rem 0.7rem;
+  border: 2px solid currentColor; border-radius: 0.5rem; background: #fff; color: #1d4ed8;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.vote[aria-disabled="true"] { background: #1d4ed8; color: #fff; cursor: default; }
+.vote:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.is-answered { opacity: 0.85; }
+.answered-label { color: #166534; }
+
+/* Moderator page */
+.moderator-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+.moderator-actions button { min-height: 2.75rem; padding: 0.4rem 0.8rem; font: inherit; cursor: pointer; }
+.is-hidden-question { border-style: dashed; opacity: 0.7; }

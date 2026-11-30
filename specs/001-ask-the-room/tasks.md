@@ -78,14 +78,14 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 2 (write first, they must fail)
 
-- [ ] T018 [P] [US2] Test one vote per voter id, the `409` on a repeat, the `400` without an id, and the ordering by votes then age in `tests/voting.test.js`
-- [ ] T019 [P] [US2] Test that `getVoterId` creates an id once and reuses it afterwards in `tests/client.test.js`
+- [x] T018 [P] [US2] Test one vote per voter id, the `409` on a repeat, the `400` without an id, and the ordering by votes then age in `tests/voting.test.js`
+- [x] T019 [P] [US2] Test that `getVoterId` creates an id once and reuses it afterwards in `tests/client.test.js`
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Implement `POST /api/questions/:id/votes` and the vote-count ordering in `src/routes/questions.js`
-- [ ] T021 [US2] Implement `getVoterId`, which keeps the anonymous id in `localStorage`, in `public/lib.js`
-- [ ] T022 [US2] Add upvote buttons that send the voter id in `public/app.js`
+- [x] T020 [US2] Implement `POST /api/questions/:id/votes` and the vote-count ordering in `src/routes/questions.js`
+- [x] T021 [US2] Implement `getVoterId`, which keeps the anonymous id in `localStorage`, in `public/lib.js`
+- [x] T022 [US2] Add upvote buttons that send the voter id in `public/app.js`
 
 **Checkpoint**: User Stories 1 and 2 both work.
 
@@ -99,13 +99,13 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 3 (write first, they must fail)
 
-- [ ] T023 [P] [US3] Test the `401` without a valid PIN, the status changes, and that hidden questions are not listed for attendees in `tests/moderation.test.js`
+- [x] T023 [P] [US3] Test the `401` without a valid PIN, the status changes, and that hidden questions are not listed for attendees in `tests/moderation.test.js`
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] Implement the PIN check (with a random PIN when `MODERATOR_PIN` is not set) and the moderator routes in `src/routes/moderator.js`
-- [ ] T025 [P] [US3] Build the moderator page in `public/moderator.html` and `public/moderator.js`
-- [ ] T026 [US3] Show an “answered” label and leave hidden questions out of the attendee list in `src/routes/questions.js` and `public/app.js`
+- [x] T024 [US3] Implement the PIN check (with a random PIN when `MODERATOR_PIN` is not set) and the moderator routes in `src/routes/moderator.js`
+- [x] T025 [P] [US3] Build the moderator page in `public/moderator.html` and `public/moderator.js`
+- [x] T026 [US3] Show an “answered” label and leave hidden questions out of the attendee list in `src/routes/questions.js` and `public/app.js`
 
 **Checkpoint**: All three user stories work independently.
 
@@ -113,10 +113,10 @@ description: "Task list for Ask the Room"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T027 [P] Add a test that the stored fields contain no personal data beyond the display name in `tests/questions.test.js`
-- [ ] T028 [P] Add a smoke test with 100 simultaneous attendees posting and reading questions (SC-003) in `tests/load.test.js`
-- [ ] T029 [P] Do an accessibility pass on both pages: labels, focus order, keyboard use and live announcements in `public/index.html` and `public/moderator.html`
-- [ ] T030 Run every scenario in `specs/001-ask-the-room/quickstart.md` end to end
+- [x] T027 [P] Add a test that the stored fields contain no personal data beyond the display name in `tests/questions.test.js`
+- [x] T028 [P] Add a smoke test with 100 simultaneous attendees posting and reading questions (SC-003) in `tests/load.test.js`
+- [x] T029 [P] Do an accessibility pass on both pages: labels, focus order, keyboard use and live announcements in `public/index.html` and `public/moderator.html`
+- [x] T030 Run every scenario in `specs/001-ask-the-room/quickstart.md` end to end
 
 ---
 
@@ -144,7 +144,7 @@ T013 (routes), T015 (helpers) and T016 (page) can proceed in parallel; T017 foll
 
 ## Phase 7: Convergence
 
-- [ ] T031 Implement one-vote-per-browser upvoting, vote counts and ordering by votes then age in `src/routes/questions.js` and `public/app.js` per FR-005, FR-006, FR-007 and US2/AC1-AC3 (missing)
-- [ ] T032 Implement the PIN-protected moderator routes and page, with answered and hide actions, and leave hidden questions out of the attendee list per FR-008, FR-009, FR-010, FR-011 and US3/AC1-AC3 (missing)
-- [ ] T033 Add the 100-attendee smoke test in `tests/load.test.js` per SC-003 (missing)
-- [ ] T034 Add the test that stored fields hold no personal data beyond the display name in `tests/questions.test.js` per FR-014 (missing)
+- [x] T031 Implement one-vote-per-browser upvoting, vote counts and ordering by votes then age in `src/routes/questions.js` and `public/app.js` per FR-005, FR-006, FR-007 and US2/AC1-AC3 (missing)
+- [x] T032 Implement the PIN-protected moderator routes and page, with answered and hide actions, and leave hidden questions out of the attendee list per FR-008, FR-009, FR-010, FR-011 and US3/AC1-AC3 (missing)
+- [x] T033 Add the 100-attendee smoke test in `tests/load.test.js` per SC-003 (missing)
+- [x] T034 Add the test that stored fields hold no personal data beyond the display name in `tests/questions.test.js` per FR-014 (missing)

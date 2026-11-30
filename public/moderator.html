@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderator · Ask the Room</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Moderator</h1>
+    <p>Mark questions as answered or hide them from the room.</p>
+  </header>
+
+  <main>
+    <form id="pin-form" novalidate>
+      <label for="pin">Moderator PIN</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off">
+      <button type="submit">Unlock</button>
+      <p id="pin-message" role="status"></p>
+    </form>
+
+    <section id="board" aria-labelledby="board-title" hidden>
+      <h2 id="board-title">All questions</h2>
+      <ul id="list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="lib.js"></script>
+  <script src="moderator.js"></script>
+</body>
+</html>

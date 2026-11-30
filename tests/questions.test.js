@@ -52,3 +52,12 @@ test('a display name longer than 40 characters is rejected', async () => {
   const response = await server.request('POST', '/api/questions', { body: { text: 'Hi', author: 'n'.repeat(41) } });
   assert.equal(response.status, 400);
 });
+
+test('the database stores no personal data beyond the display name (FR-014)', async () => {
+  await server.request('POST', '/api/questions', { body: { text: 'Private?', author: 'Ana' } });
+  await server.request('POST', '/api/questions/1/votes', { headers: { 'x-voter-id': 'random-browser-id' } });
+
+  const columns = (table) => server.db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name).sort();
+  assert.deepEqual(columns('questions'), ['author', 'created_at', 'id', 'status', 'text']);
+  assert.deepEqual(columns('votes'), ['question_id', 'voter_id']);
+});
