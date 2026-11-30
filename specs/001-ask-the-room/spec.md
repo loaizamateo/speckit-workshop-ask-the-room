@@ -118,3 +118,5 @@ The presenter opens a separate moderator view where they can mark a question as 
 - Questions are kept until the presenter decides to start a fresh event.
 - When two questions have the same number of votes, the older question is listed first.
 - Clearing browser data or using a second device counts as a new voter. This is accepted for an app with no login.
+- A hidden question keeps its votes. If the presenter shows it again, the votes are still there.
+- The presenter can undo marking a question as answered or hiding it, which returns it to its open state.
