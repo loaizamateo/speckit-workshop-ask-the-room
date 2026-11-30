@@ -23,9 +23,9 @@ description: "Task list for Ask the Room"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create the project structure from the plan: `src/`, `src/routes/`, `public/`, `tests/`
-- [ ] T002 Initialize the Node.js project in `package.json` with `express` and `better-sqlite3`, and the `start` and `test` scripts
-- [ ] T003 [P] Add `.gitignore` for `node_modules/` and `data/*.db`
+- [x] T001 Create the project structure from the plan: `src/`, `src/routes/`, `public/`, `tests/`
+- [x] T002 Initialize the Node.js project in `package.json` with `express` and `better-sqlite3`, and the `start` and `test` scripts
+- [x] T003 [P] Add `.gitignore` for `node_modules/` and `data/*.db`
 
 ---
 
@@ -35,12 +35,12 @@ description: "Task list for Ask the Room"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 [P] Test that questions and votes survive reopening the database file (FR-013) in `tests/persistence.test.js`
-- [ ] T005 [P] Create test helpers: in-memory database and ephemeral test server in `tests/helpers.js`
-- [ ] T006 Implement the database module with the `questions` and `votes` schema in `src/db.js`
-- [ ] T007 [P] Implement the question and display-name validation rules in `src/validation.js`
-- [ ] T008 Create the Express app factory with JSON parsing, static files and error handling in `src/app.js`
-- [ ] T009 Create the server entry point that reads `PORT` and `DB_PATH` and prints the address in `src/server.js`
+- [x] T004 [P] Test that questions and votes survive reopening the database file (FR-013) in `tests/persistence.test.js`
+- [x] T005 [P] Create test helpers: in-memory database and ephemeral test server in `tests/helpers.js`
+- [x] T006 Implement the database module with the `questions` and `votes` schema in `src/db.js`
+- [x] T007 [P] Implement the question and display-name validation rules in `src/validation.js`
+- [x] T008 Create the Express app factory with JSON parsing, static files and error handling in `src/app.js`
+- [x] T009 Create the server entry point that reads `PORT` and `DB_PATH` and prints the address in `src/server.js`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -54,17 +54,17 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 1 (write first, they must fail)
 
-- [ ] T010 [P] [US1] Test creating and listing questions through `POST /api/questions` and `GET /api/questions` in `tests/questions.test.js`
-- [ ] T011 [P] [US1] Test that empty, whitespace-only and over-280-character questions are rejected and a blank name becomes “Anonymous” in `tests/questions.test.js`
-- [ ] T012 [P] [US1] Test that rendering a question escapes HTML in the text and the display name in `tests/client.test.js`
+- [x] T010 [P] [US1] Test creating and listing questions through `POST /api/questions` and `GET /api/questions` in `tests/questions.test.js`
+- [x] T011 [P] [US1] Test that empty, whitespace-only and over-280-character questions are rejected and a blank name becomes “Anonymous” in `tests/questions.test.js`
+- [x] T012 [P] [US1] Test that rendering a question escapes HTML in the text and the display name in `tests/client.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement the list and create routes in `src/routes/questions.js`
-- [ ] T014 [US1] Mount the question routes in `src/app.js`
-- [ ] T015 [P] [US1] Implement `escapeHtml` and `renderQuestion` in `public/lib.js`
-- [ ] T016 [P] [US1] Build the attendee page with a labelled form and an `aria-live` list in `public/index.html` and `public/styles.css`
-- [ ] T017 [US1] Implement form submit and 3-second polling of the list in `public/app.js`
+- [x] T013 [US1] Implement the list and create routes in `src/routes/questions.js`
+- [x] T014 [US1] Mount the question routes in `src/app.js`
+- [x] T015 [P] [US1] Implement `escapeHtml` and `renderQuestion` in `public/lib.js`
+- [x] T016 [P] [US1] Build the attendee page with a labelled form and an `aria-live` list in `public/index.html` and `public/styles.css`
+- [x] T017 [US1] Implement form submit and 3-second polling of the list in `public/app.js`
 
 **Checkpoint**: User Story 1 works on its own and is demonstrable.
 

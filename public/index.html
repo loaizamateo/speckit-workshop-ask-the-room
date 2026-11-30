@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Room</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ask the Room</h1>
+    <p>Send a question to the speaker. Everyone sees the list update live.</p>
+  </header>
+
+  <main>
+    <form id="ask-form" novalidate>
+      <label for="question">Your question</label>
+      <textarea id="question" name="question" rows="3" maxlength="280" required></textarea>
+
+      <label for="author">Your name (optional)</label>
+      <input id="author" name="author" type="text" maxlength="40" autocomplete="off">
+
+      <button type="submit">Send question</button>
+      <p id="message" role="status"></p>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Questions</h2>
+      <ul id="list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
