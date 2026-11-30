@@ -1,50 +1,39 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Ask the Room Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Readable Code Over Clever Code
+Code is written to be read by the next person. Prefer plain, explicit constructs over compact or clever ones. Names describe intent, functions do one thing, and a comment explains *why*, never *what*. If a reviewer cannot follow a change in one pass, it is rewritten.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Test-First (NON-NEGOTIABLE)
+Every user-facing behavior has an automated test, and the test is written before the implementation. The cycle is strict: write the test, see it fail for the right reason, make it pass, then tidy. A behavior without a test is not done.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Runs Locally With One Command
+The whole app starts with a single command and needs no external services, accounts or network access. Setup beyond installing dependencies is not allowed to be a prerequisite for running the app or its tests.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Accessible by Default
+The interface uses semantic HTML and is fully usable with a keyboard alone. Every control has an accessible name, focus order follows reading order, and changes to live content are announced to assistive technology.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Minimal Dependencies
+Every dependency must justify its existence. Prefer the platform and the standard library; add a package only when it replaces substantial, error-prone code. Runtime dependencies are kept to the smallest set that works.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Privacy by Default
+The app stores no personal data beyond an optional display name typed by the attendee. No tracking, no analytics, no third-party requests, and no identifiers that can be linked to a real person.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Additional Constraints
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- The app runs on a current Node.js LTS release and a modern evergreen browser.
+- Data stays on the machine that runs the app.
+- Secrets such as the moderator PIN are supplied at start-up and are never committed to the repository.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+- Work in small steps and commit after each Spec Kit phase so the history shows how the specification evolved.
+- A change is reviewed against this constitution; any violation is either fixed or explicitly justified in the plan's complexity tracking.
+- Tests run with a single command and must pass before a story is considered complete.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practices for this project. Amendments are made by running the constitution command, state the reason for the change, and bump the version below: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for wording fixes. Plans and reviews verify compliance, and complexity that conflicts with a principle must be justified in writing.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
