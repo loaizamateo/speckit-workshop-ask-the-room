@@ -35,11 +35,12 @@ description: "Task list for Ask the Room"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Implement the database module with the `questions` and `votes` schema in `src/db.js`
-- [ ] T005 [P] Implement the question and display-name validation rules in `src/validation.js`
-- [ ] T006 Create the Express app factory with JSON parsing, static files and error handling in `src/app.js`
-- [ ] T007 Create the server entry point that reads `PORT` and `DB_PATH` and prints the address in `src/server.js`
-- [ ] T008 [P] Create test helpers: in-memory database and ephemeral test server in `tests/helpers.js`
+- [ ] T004 [P] Test that questions and votes survive reopening the database file (FR-013) in `tests/persistence.test.js`
+- [ ] T005 [P] Create test helpers: in-memory database and ephemeral test server in `tests/helpers.js`
+- [ ] T006 Implement the database module with the `questions` and `votes` schema in `src/db.js`
+- [ ] T007 [P] Implement the question and display-name validation rules in `src/validation.js`
+- [ ] T008 Create the Express app factory with JSON parsing, static files and error handling in `src/app.js`
+- [ ] T009 Create the server entry point that reads `PORT` and `DB_PATH` and prints the address in `src/server.js`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -53,15 +54,17 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 1 (write first, they must fail)
 
-- [ ] T009 [P] [US1] Test creating and listing questions through `POST /api/questions` and `GET /api/questions` in `tests/questions.test.js`
-- [ ] T010 [P] [US1] Test that empty, whitespace-only and over-280-character questions are rejected and a blank name becomes “Anonymous” in `tests/questions.test.js`
+- [ ] T010 [P] [US1] Test creating and listing questions through `POST /api/questions` and `GET /api/questions` in `tests/questions.test.js`
+- [ ] T011 [P] [US1] Test that empty, whitespace-only and over-280-character questions are rejected and a blank name becomes “Anonymous” in `tests/questions.test.js`
+- [ ] T012 [P] [US1] Test that rendering a question escapes HTML in the text and the display name in `tests/client.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Implement the list and create routes in `src/routes/questions.js`
-- [ ] T012 [US1] Mount the question routes in `src/app.js`
-- [ ] T013 [P] [US1] Build the attendee page with a labelled form and an `aria-live` list in `public/index.html` and `public/styles.css`
-- [ ] T014 [US1] Implement form submit and 3-second polling of the list in `public/app.js`
+- [ ] T013 [US1] Implement the list and create routes in `src/routes/questions.js`
+- [ ] T014 [US1] Mount the question routes in `src/app.js`
+- [ ] T015 [P] [US1] Implement `escapeHtml` and `renderQuestion` in `public/lib.js`
+- [ ] T016 [P] [US1] Build the attendee page with a labelled form and an `aria-live` list in `public/index.html` and `public/styles.css`
+- [ ] T017 [US1] Implement form submit and 3-second polling of the list in `public/app.js`
 
 **Checkpoint**: User Story 1 works on its own and is demonstrable.
 
@@ -75,12 +78,14 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 2 (write first, they must fail)
 
-- [ ] T015 [P] [US2] Test one vote per voter id, the `409` on a repeat, the `400` without an id, and the ordering by votes then age in `tests/voting.test.js`
+- [ ] T018 [P] [US2] Test one vote per voter id, the `409` on a repeat, the `400` without an id, and the ordering by votes then age in `tests/voting.test.js`
+- [ ] T019 [P] [US2] Test that `getVoterId` creates an id once and reuses it afterwards in `tests/client.test.js`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Implement `POST /api/questions/:id/votes` and the vote-count ordering in `src/routes/questions.js`
-- [ ] T017 [US2] Create the anonymous voter id in `localStorage` and add upvote buttons in `public/app.js`
+- [ ] T020 [US2] Implement `POST /api/questions/:id/votes` and the vote-count ordering in `src/routes/questions.js`
+- [ ] T021 [US2] Implement `getVoterId`, which keeps the anonymous id in `localStorage`, in `public/lib.js`
+- [ ] T022 [US2] Add upvote buttons that send the voter id in `public/app.js`
 
 **Checkpoint**: User Stories 1 and 2 both work.
 
@@ -94,13 +99,13 @@ description: "Task list for Ask the Room"
 
 ### Tests for User Story 3 (write first, they must fail)
 
-- [ ] T018 [P] [US3] Test the `401` without a valid PIN, the status changes, and that hidden questions are not listed for attendees in `tests/moderation.test.js`
+- [ ] T023 [P] [US3] Test the `401` without a valid PIN, the status changes, and that hidden questions are not listed for attendees in `tests/moderation.test.js`
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Implement the PIN check (with a random PIN when `MODERATOR_PIN` is not set) and the moderator routes in `src/routes/moderator.js`
-- [ ] T020 [P] [US3] Build the moderator page in `public/moderator.html` and `public/moderator.js`
-- [ ] T021 [US3] Show an “answered” label and leave hidden questions out of the attendee list in `src/routes/questions.js` and `public/app.js`
+- [ ] T024 [US3] Implement the PIN check (with a random PIN when `MODERATOR_PIN` is not set) and the moderator routes in `src/routes/moderator.js`
+- [ ] T025 [P] [US3] Build the moderator page in `public/moderator.html` and `public/moderator.js`
+- [ ] T026 [US3] Show an “answered” label and leave hidden questions out of the attendee list in `src/routes/questions.js` and `public/app.js`
 
 **Checkpoint**: All three user stories work independently.
 
@@ -108,9 +113,10 @@ description: "Task list for Ask the Room"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 [P] Add a test that the stored fields contain no personal data beyond the display name in `tests/questions.test.js`
-- [ ] T023 [P] Do an accessibility pass on both pages: labels, focus order, keyboard use and live announcements in `public/index.html` and `public/moderator.html`
-- [ ] T024 Run every scenario in `specs/001-ask-the-room/quickstart.md` end to end
+- [ ] T027 [P] Add a test that the stored fields contain no personal data beyond the display name in `tests/questions.test.js`
+- [ ] T028 [P] Add a smoke test with 100 simultaneous attendees posting and reading questions (SC-003) in `tests/load.test.js`
+- [ ] T029 [P] Do an accessibility pass on both pages: labels, focus order, keyboard use and live announcements in `public/index.html` and `public/moderator.html`
+- [ ] T030 Run every scenario in `specs/001-ask-the-room/quickstart.md` end to end
 
 ---
 
@@ -125,8 +131,8 @@ description: "Task list for Ask the Room"
 ## Parallel Example: User Story 1
 
 ```text
-T009 and T010 (tests) can be written together, then:
-T011 (routes) and T013 (page) can proceed in parallel; T014 follows T013 and T012.
+T010, T011 and T012 (tests) can be written together, then:
+T013 (routes), T015 (helpers) and T016 (page) can proceed in parallel; T017 follows T014, T015 and T016.
 ```
 
 ## Implementation Strategy

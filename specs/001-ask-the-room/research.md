@@ -28,6 +28,6 @@ All items from the Technical Context were decided by the plan input, so there we
 
 ## Decision: Test through the HTTP API with the built-in runner
 
-- **Decision**: Tests start the app on an ephemeral port with an in-memory database and call it with `fetch`. Browser behavior is kept thin so that the rules live in the server and are covered by these tests.
+- **Decision**: Tests start the app on an ephemeral port with an in-memory database and call it with `fetch`. Browser behavior is kept thin: the rules live in the server, and the pure parts of the pages (escaping text, creating the voter id) live in `public/lib.js`, which Node tests load directly, so no browser framework is needed.
 - **Rationale**: Test-first (Principle II) with no extra dependencies (Principle V).
 - **Alternatives considered**: A browser test framework (heavy for a two-page app).

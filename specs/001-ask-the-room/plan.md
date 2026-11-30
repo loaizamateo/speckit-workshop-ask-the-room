@@ -73,6 +73,7 @@ src/
 
 public/
 ├── index.html           # Attendee page
+├── lib.js               # Pure helpers shared by the pages (HTML escaping, voter id); also loaded by tests
 ├── app.js               # Attendee page behavior (polling, submit, vote)
 ├── moderator.html       # Moderator page
 ├── moderator.js         # Moderator page behavior
@@ -83,7 +84,9 @@ tests/
 ├── questions.test.js
 ├── voting.test.js
 ├── moderation.test.js
-└── persistence.test.js
+├── client.test.js       # Tests for the pure helpers in public/lib.js
+├── persistence.test.js
+└── load.test.js         # Smoke test with 100 simultaneous attendees (SC-003)
 ```
 
 **Structure Decision**: One Node.js project that serves both the API and the static pages, so a single process and a single command run everything. `src/` holds server code, `public/` holds the pages that are sent to browsers as-is.
