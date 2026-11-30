@@ -141,3 +141,10 @@ T013 (routes), T015 (helpers) and T016 (page) can proceed in parallel; T017 foll
 2. Build User Story 1 and validate it on its own: this is the MVP.
 3. Add User Story 2, then User Story 3, validating each.
 4. Finish with Polish.
+
+## Phase 7: Convergence
+
+- [ ] T031 Implement one-vote-per-browser upvoting, vote counts and ordering by votes then age in `src/routes/questions.js` and `public/app.js` per FR-005, FR-006, FR-007 and US2/AC1-AC3 (missing)
+- [ ] T032 Implement the PIN-protected moderator routes and page, with answered and hide actions, and leave hidden questions out of the attendee list per FR-008, FR-009, FR-010, FR-011 and US3/AC1-AC3 (missing)
+- [ ] T033 Add the 100-attendee smoke test in `tests/load.test.js` per SC-003 (missing)
+- [ ] T034 Add the test that stored fields hold no personal data beyond the display name in `tests/questions.test.js` per FR-014 (missing)
