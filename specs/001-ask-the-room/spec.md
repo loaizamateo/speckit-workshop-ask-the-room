@@ -8,6 +8,14 @@
 
 **Input**: User description: "Build “Ask the Room”, a live Q&A web app for talks. Attendees open a link, submit a question with an optional display name, and see all questions in a live list. Each attendee can upvote a question once; the list is sorted by votes. The presenter has a moderator view to mark questions as answered or hide them. No accounts or login. Out of scope: multiple rooms and comments."
 
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: How should the app prevent double votes without a login? → A: One vote per browser, using an anonymous id stored in the browser
+- Q: How is the moderator view protected? → A: A PIN set through an environment variable
+- Q: What is the maximum question length? → A: 280 characters
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ask a question and see the live list (Priority: P1)
@@ -24,6 +32,7 @@ An attendee opens the shared link, types a question, optionally adds a display n
 2. **Given** the room page is open, **When** an attendee submits a question without a display name, **Then** the question appears attributed to “Anonymous”.
 3. **Given** the room page is open, **When** an attendee submits an empty or whitespace-only question, **Then** nothing is added and a clear message explains why.
 4. **Given** two attendees have the page open, **When** one of them submits a question, **Then** the other sees it appear without taking any action.
+5. **Given** the room page is open, **When** an attendee submits a question longer than 280 characters, **Then** nothing is added and a clear message states the limit.
 
 ---
 
@@ -55,7 +64,7 @@ The presenter opens a separate moderator view where they can mark a question as 
 
 1. **Given** a question in the list, **When** the presenter marks it as answered, **Then** attendees see it marked as answered.
 2. **Given** a question in the list, **When** the presenter hides it, **Then** attendees no longer see it.
-3. **Given** someone who is not the presenter, **When** they try to open the moderator view, **Then** they are not allowed in.
+3. **Given** someone who does not know the moderator PIN, **When** they try to open the moderator view, **Then** they are not allowed in.
 
 ---
 
@@ -65,7 +74,7 @@ The presenter opens a separate moderator view where they can mark a question as 
 - What happens to the votes of a question that is hidden and later shown again?
 - How does the list behave with a very large number of questions?
 - What happens when two questions have the same number of votes?
-- What happens when an attendee clears their browser data or uses a second device?
+- What happens when an attendee clears their browser data or uses a second device? (See Assumptions.)
 
 ## Requirements *(mandatory)*
 
@@ -76,20 +85,20 @@ The presenter opens a separate moderator view where they can mark a question as 
 - **FR-003**: System MUST reject empty or whitespace-only questions and tell the attendee why.
 - **FR-004**: System MUST show all visible questions in a list that updates without a manual page reload.
 - **FR-005**: System MUST let an attendee upvote a question.
-- **FR-006**: System MUST prevent the same attendee from upvoting the same question more than once [NEEDS CLARIFICATION: how is “the same attendee” recognized when there are no accounts?]
+- **FR-006**: System MUST allow each browser to upvote a given question only once, recognizing a browser by an anonymous id that is stored in it and never tied to a person.
 - **FR-007**: System MUST order the list by number of votes, highest first.
 - **FR-008**: System MUST provide a moderator view that is separate from the attendee view.
-- **FR-009**: System MUST restrict the moderator view to the presenter [NEEDS CLARIFICATION: how is access to the moderator view protected?]
+- **FR-009**: System MUST restrict the moderator view to people who know a PIN that the host sets before the app starts.
 - **FR-010**: Moderators MUST be able to mark a question as answered, and attendees MUST see that state.
 - **FR-011**: Moderators MUST be able to hide a question, and hidden questions MUST NOT be shown to attendees.
-- **FR-012**: System MUST limit the length of a question [NEEDS CLARIFICATION: maximum length is not specified]
+- **FR-012**: System MUST limit a question to 280 characters and tell the attendee when the limit is exceeded.
 - **FR-013**: System MUST keep submitted questions for the duration of the event, including if the app is restarted.
 - **FR-014**: System MUST NOT collect or store personal data beyond the optional display name.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Question**: What an attendee asks. Has the question text, an optional display name, a vote count, a status (open, answered or hidden) and the time it was submitted.
-- **Vote**: One attendee's upvote on one question. Used to make sure an attendee cannot vote twice on the same question.
+- **Vote**: One browser's upvote on one question, identified by an anonymous browser id. Used to make sure the same browser cannot vote twice on the same question.
 
 ## Success Criteria *(mandatory)*
 
@@ -108,3 +117,4 @@ The presenter opens a separate moderator view where they can mark a question as 
 - Attendees use a current mainstream web browser on a phone or laptop.
 - Questions are kept until the presenter decides to start a fresh event.
 - When two questions have the same number of votes, the older question is listed first.
+- Clearing browser data or using a second device counts as a new voter. This is accepted for an app with no login.
